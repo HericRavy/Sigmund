@@ -85,3 +85,13 @@ function pesquisar() {
     exibirLista(null, nome);
 
 }
+
+window.addEventListener("load", function() {
+    const id = Number(new URLSearchParams(location.search).get("id"));
+    const camisa = lista.find(c => c.id === id);
+
+    if (!camisa) return;
+
+    document.querySelector(".imagem-principal img").src = camisa.img;
+    document.querySelector(".informacoes h2").textContent = camisa.nome;
+});
