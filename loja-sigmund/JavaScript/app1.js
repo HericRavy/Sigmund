@@ -1,14 +1,14 @@
+const lista = []; //Cria a lista
 
-const lista = [];
 
-class Camisa {
+class Camisa { //Cria a classe
     constructor(id, img, nome, preco) {
         this.id = id;
         this.img = img;
         this.nome = nome;
         this.preco = preco;
     }   
-    comoCard(){
+    comoCard(){ //Monta o card de cada camisa na página
         const card = document.createElement("article");
         card.setAttribute("class", "camisa-card");
         card.innerHTML = `
@@ -21,7 +21,8 @@ class Camisa {
         return card;
     }
 
-    comoDetalhe(){
+
+    comoDetalhe(){ //Ver os detalhes das camisas
         return `
             <div class="detail-photo">
                 <img src="${this.img}"/>
@@ -36,7 +37,10 @@ class Camisa {
 
 
 
-window.addEventListener("load", function() {
+
+
+
+window.addEventListener("load", function() { //Cria as camisas
     const c1 = new Camisa(1, "./img/camisa_basica-preta.png", "Camisa Básica Preta", 59.90);
     const c2 = new Camisa(2, "./img/camisa-basica-vinho.png", "Camisa Básica Vinho", 59.90);
     const c3 = new Camisa(3, "./img/camisa-basica-cinza.png", "Camisa Básica Cinza", 59.90);
@@ -53,27 +57,39 @@ window.addEventListener("load", function() {
     const c14 = new Camisa(14, "./img/Camisa-Deadpool-e-Wolverine.png", "Camisa Deadpool e Wolverine", 99.90);
     const c15 = new Camisa(15, "./img/Camisa-Anéis-do-Poder.png", "Camisa de Anéis do Poder", 99.90);
 
-    lista.push(c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15);
+    lista.push(c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15); //Pega os dados das camisetas
 
-    exibirLista();
+
+    exibirLista(); //Chama a função exibirLista() para mostrar todas as camisas na página
     
+
 
 });
 
+
 function exibirLista(qtd = null, nome = null) {
 
-    if (qtd != null) {
+
+    if (qtd != null) { //Se a quantidade for diferente de nulo, o tam é igual a quantidade
         tam = qtd;
-    } else {
+    } else { // Se não, o tam é igual ao tamanho da lista
         tam = lista.length;
     }
 
+
     const camisa_list = document.getElementById("camisa-list");
-    camisa_list.innerHTML = "";
+    camisa_list.innerHTML = ""; //Limpa todo o conteúdo HTML que estava dentro desse elemento
 
-    for (let i = 0; i < tam; i++) {
 
-        let item = lista[i];
+    for (let i = 0; i < tam; i++) { //let i = 0: cria uma variável chamada i, começando em zero.
+                                    //i < tam: determina que a repetição continuará enquanto i for menor que tam.
+                                    //i++: aumenta o valor de i em 1 a cada repetição.
+
+
+        let item = lista[i];        //item: variável que recebe uma camisa.
+                                    //lista[i]: acessa o elemento da lista que está na posição indicada por i.
+                                    //[]: permite acessar um elemento do array pelo índice.
+
 
         if (
             nome == null ||
@@ -87,14 +103,22 @@ function pesquisar() {
     const nome = document.getElementById("pesquisa").value;
     exibirLista(null, nome);
 
+
 }
 
+
 window.addEventListener("load", function() {
-    const id = Number(new URLSearchParams(location.search).get("id"));
-    const camisa = lista.find(c => c.id === id);
+    const id = Number(new URLSearchParams(location.search).get("id")); //Pega o ID da camisa que o usuário selecionou.
+    const camisa = lista.find(c => c.id === id); //Procura na lista a camisa que possui o mesmo ID que foi recebido pela URL.
 
-    if (!camisa) return;
 
-    document.querySelector(".imagem-principal img").src = camisa.img;
-    document.querySelector(".informacoes h2").textContent = camisa.nome;
+    if (!camisa) return; //Verifica se camisa existe
+
+
+    //Se o find() não encontrar nenhuma camisa, ele retornará undefined.
+    //Nesse caso, !camisa será verdadeiro e o return interromperá o código.
+
+
+    document.querySelector(".imagem-principal img").src = camisa.img; //querySelector(): procura um elemento HTML usando um seletor CSS.
+    document.querySelector(".informacoes h2").textContent = camisa.nome; //Essa linha coloca a imagem da camisa selecionada na página.
 });
