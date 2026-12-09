@@ -49,8 +49,9 @@ window.addEventListener("load", function() {
     const c10 = new Camisa(10, "./img/levi.jpg", "Camisa Levi", 79.90);
     const c11 = new Camisa(11, "./img/sukuna.jpg", "Camisa Sukuna", 79.90);
     const c12 = new Camisa(12, "./img/gojo.jpg", "Camisa Gojo", 79.90);
+    const c13 = new Camisa(13, "./img/3 homens aranhas se apontando.jpg", "Camisa Homens Aranhas se apontando", 99.90);
 
-    lista.push(c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12);
+    lista.push(c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13);
 
     exibirLista();
     
